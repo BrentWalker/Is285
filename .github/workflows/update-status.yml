@@ -1,0 +1,32 @@
+name: Update 285 status
+
+on:
+  schedule:
+    - cron: '*/5 * * * *'   # every 5 minutes (GitHub sometimes runs it a little late)
+  workflow_dispatch:         # lets you run it by hand from the Actions tab
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-status
+  cancel-in-progress: true
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Pull Georgia 511 data
+        env:
+          GA511_KEY: ${{ secrets.GA511_KEY }}
+        run: node scripts/update-status.mjs
+      - name: Save status.json if it changed
+        run: |
+          git config user.name "285-bot"
+          git config user.email "285-bot@users.noreply.github.com"
+          git add status.json
+          git diff --cached --quiet || (git commit -m "Update 285 status" && git push)

@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Is 285 Closed or Nah</title>
+<meta name="claude:search" content="A one-question traffic site that answers whether Interstate 285 around Atlanta is closed right now: YES in red, KINDA in yellow, or NAH in green. A simple outline of the 285 loop lights up where lanes or the whole road are closed, with direction and inner or outer loop, plus a list of upcoming planned shutdowns. Deep interstate blue like a highway sign with an interstate shield, with a slim rotating banner ad across the top.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0d3a73;--road:#2b2f36;--ink:#f4f5f7;--dim:#b9cde6;--blue:#003f87;--red:#e0262f;--shield:#af1e2d;--yes:#ff5a4e;--kinda:#ffd23f;--nah:#3fe07f;--line:#1d5296}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Overpass,"Highway Gothic",Arial,sans-serif;overflow-x:clip}
+a{color:var(--ink)}
+.wrap{max-width:1100px;margin:0 auto;padding:0 18px}
+h2{font-size:26px;line-height:1.1;margin:0 0 14px;font-weight:900}
+:focus-visible{outline:3px solid var(--kinda);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#ad{display:block;text-decoration:none;min-height:52px;transition:background .4s}
+#ad .wrap{display:flex;align-items:center;gap:10px;min-height:52px;padding-block:6px}
+#ad b{font-weight:900;font-size:15px;white-space:nowrap}
+#ad span{font-size:14px;line-height:1.25;flex:1}
+#ad svg{flex:none;width:18px;height:18px}
+#ad picture,#ad img{display:block;width:100%;height:auto}
+@media(max-width:600px){#ad .wrap{flex-wrap:wrap;gap:0 8px}#ad b{font-size:13px;flex:1}#ad span{order:3;flex-basis:100%}}
+</style>
+<a id="ad" href="https://beatsmith.com" rel="noopener" aria-label="Sponsored link"></a>
+
+<style>
+header{background:#082b57;border-bottom:6px solid #c8202c}
+header .wrap{display:flex;align-items:center;gap:14px;padding-block:12px}
+header svg{width:54px;height:56px;flex:none}
+header h1{margin:0;font-size:clamp(22px,4.5vw,32px);line-height:1.05;font-weight:900}
+header p{margin:2px 0 0;color:#cfe0f5;font-size:14px}
+</style>
+<header><div class="wrap">
+  <svg viewBox="0 0 100 104" aria-hidden="true">
+    <path d="M5 4 Q50 -3 95 4 Q100 50 85 76 Q69 97 50 104 Q31 97 15 76 Q0 50 5 4Z" fill="#fff"/>
+    <path d="M10 9 Q50 3 90 9 L91 31 L9 31Z" fill="#c8202c"/>
+    <path d="M9 35 L91 35 Q94 57 81 76 Q66 92 50 98 Q34 92 19 76 Q6 57 9 35Z" fill="#082b57"/>
+    <text x="50" y="25" fill="#fff" font-family="Overpass,Arial" font-weight="800" font-size="11" text-anchor="middle" textLength="66" lengthAdjust="spacingAndGlyphs">INTERSTATE</text>
+    <text x="50" y="69" fill="#fff" font-family="Overpass,Arial" font-weight="900" font-size="29" text-anchor="middle">285</text>
+  </svg>
+  <div><h1>Is 285 Closed or Nah?</h1><p>The Perimeter around Atlanta, checked every few minutes</p></div>
+</div></header>
+
+<style>
+#sample{background:#0a3160;color:#cfe0f5;font-size:14px;padding:8px 0}
+#sample .wrap{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
+#sample button{font:inherit;font-weight:800;min-height:36px;padding:4px 14px;border-radius:18px;border:2px solid #cfe0f5;background:none;color:#cfe0f5;cursor:pointer}
+#sample button[aria-pressed=true]{background:#cfe0f5;color:#082b57}
+</style>
+<div id="sample" hidden><div class="wrap">
+  <span>Sample data for preview. Live Georgia 511 data loads once it's on GitHub.</span>
+  <span>Preview:</span>
+  <button data-s="yes">Yes</button><button data-s="kinda">Kinda</button><button data-s="nah">Nah</button>
+</div></div>
+
+<style>
+.hero{padding:26px 0 10px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:20px;align-items:center}
+.q{font-size:18px;color:var(--dim);font-weight:600;margin:0}
+#word{font-size:clamp(88px,20vw,190px);line-height:.9;font-weight:900;margin:6px 0 8px;color:var(--dim);letter-spacing:-.02em}
+#word.yes{color:var(--yes)}
+#word.kinda{color:var(--kinda)}
+#word.nah{color:var(--nah)}
+#sub{font-size:20px;font-weight:700;margin:0 0 6px}
+#upd{font-size:14px;color:var(--dim);margin:0}
+#map{width:100%;height:auto;display:block}
+.lbl{fill:#e6eefa;font:800 17px Overpass,Arial,sans-serif}
+.dt{fill:#b9cde6;font:600 15px Overpass,Arial,sans-serif}
+.hot{animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.45}}
+@media(max-width:720px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.hero{text-align:center}}
+</style>
+<section class="hero"><div class="wrap">
+  <div>
+    <p class="q">Is 285 closed right now?</p>
+    <div id="word" aria-live="polite">...</div>
+    <p id="sub">Checking Georgia 511</p>
+    <p id="upd"></p>
+  </div>
+  <svg id="map" viewBox="0 0 600 600" role="img" aria-label="Outline of the I-285 loop around Atlanta with closures marked"></svg>
+</div></section>
+
+<style>
+.band{padding:22px 0;border-top:1px solid var(--line)}
+.list{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
+.item{background:#14478a;border-radius:10px;padding:14px 16px;border-left:8px solid var(--kinda)}
+.item.full{border-left-color:var(--yes)}
+.tag{display:inline-block;font-weight:900;font-size:13px;padding:2px 9px;border-radius:4px;margin-right:6px;background:var(--kinda);color:#1a1400}
+.full .tag{background:var(--yes);color:#fff}
+.dir{font-weight:800;font-size:17px}
+.item p{margin:6px 0 0}
+.when{color:var(--dim);font-size:14px}
+.empty{color:var(--dim);margin:0}
+</style>
+<section class="band"><div class="wrap">
+  <h2 id="whereH">Where it's closed</h2>
+  <div id="where" class="list"></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>Upcoming shutdowns</h2>
+  <div id="soon" class="list"></div>
+</div></section>
+
+<style>
+footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--dim);font-size:14px}
+footer p{margin:0 0 8px;max-width:70ch}
+footer strong{color:var(--ink)}
+</style>
+<footer><div class="wrap">
+  <p><strong>Driving a truck?</strong> Follow the posted detours. Car GPS apps can route big rigs onto truck-restricted side roads during 285 shutdowns.</p>
+  <p>Closure data from Georgia 511 (<a href="https://511ga.org">511ga.org</a>, or dial 511 in Georgia). Locations on the map are approximate. Always obey signs and law enforcement on the road.</p>
+</div></footer>
+
+<script>
+{
+// I-285 outline, clockwise from the I-85 South interchange by the airport
+const LOOP=[[33.6205,-84.467],[33.636,-84.488],[33.656,-84.505],[33.697,-84.507],[33.727,-84.512],[33.7535,-84.5237],[33.785,-84.517],[33.842,-84.502],[33.858,-84.481],[33.870,-84.471],[33.884,-84.463],[33.906,-84.430],[33.921,-84.380],[33.921,-84.357],[33.920,-84.335],[33.917,-84.310],[33.910,-84.285],[33.892,-84.259],[33.845,-84.255],[33.818,-84.250],[33.768,-84.252],[33.722,-84.2735],[33.690,-84.284],[33.646,-84.300],[33.633,-84.355],[33.629,-84.395],[33.625,-84.430]];
+const LABELS=[["I-20 W",33.7535,-84.5237],["I-75 N",33.884,-84.463],["GA 400",33.921,-84.357],["I-85 N",33.892,-84.259],["US 78",33.818,-84.250],["I-20 E",33.722,-84.2735],["I-675",33.646,-84.300],["I-75 S",33.629,-84.395],["I-85 S",33.6205,-84.467]];
+const K=Math.cos(33.77*Math.PI/180),W=600,PAD=70;
+const lats=LOOP.map(p=>p[0]),lons=LOOP.map(p=>p[1]);
+const minLat=Math.min(...lats),maxLat=Math.max(...lats),minLon=Math.min(...lons),maxLon=Math.max(...lons);
+const sc=(W-PAD*2)/Math.max((maxLon-minLon)*K,maxLat-minLat);
+const offX=(W-(maxLon-minLon)*K*sc)/2,offY=(W-(maxLat-minLat)*sc)/2;
+const xy=(la,lo)=>[offX+(lo-minLon)*K*sc,offY+(maxLat-la)*sc];
+const P=LOOP.map(p=>xy(p[0],p[1])),n=P.length;
+let d=`M${P[0][0].toFixed(1)},${P[0][1].toFixed(1)}`;
+for(let i=0;i<n;i++){const p0=P[(i-1+n)%n],p1=P[i],p2=P[(i+1)%n],p3=P[(i+2)%n];
+  d+=`C${(p1[0]+(p2[0]-p0[0])/6).toFixed(1)},${(p1[1]+(p2[1]-p0[1])/6).toFixed(1)} ${(p2[0]-(p3[0]-p1[0])/6).toFixed(1)},${(p2[1]-(p3[1]-p1[1])/6).toFixed(1)} ${p2[0].toFixed(1)},${p2[1].toFixed(1)}`}
+const svg=document.getElementById('map'),NS='http://www.w3.org/2000/svg';
+const [cx,cy]=P.reduce((a,p)=>[a[0]+p[0]/n,a[1]+p[1]/n],[0,0]);
+const [dx,dy]=xy(33.749,-84.388);
+svg.innerHTML=`<path d="${d}" fill="none" stroke="#062447" stroke-width="22" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="#5d86b8" stroke-width="2" stroke-dasharray="10 12"/><g id="hl"></g><circle cx="${dx}" cy="${dy}" r="5" fill="#b9cde6"/><text class="dt" x="${dx}" y="${dy+20}" text-anchor="middle">Downtown</text>`+
+  LABELS.map(([t,la,lo])=>{const [x,y]=xy(la,lo),vx=x-cx,vy=y-cy,m=Math.hypot(vx,vy),lx=x+vx/m*36,ly=y+vy/m*30+4;
+    return `<circle cx="${x}" cy="${y}" r="4" fill="#fff"/><text class="lbl" x="${lx}" y="${ly}" text-anchor="${Math.abs(vx)<m*.4?'middle':vx>0?'start':'end'}">${t}</text>`}).join('');
+const path=svg.querySelector('path'),L=path.getTotalLength(),N=600;
+const S=[...Array(N)].map((_,i)=>{const q=path.getPointAtLength(L*i/N);return [q.x,q.y]});
+const near=(la,lo)=>{const [x,y]=xy(la,lo);let b=0,bd=1e9;S.forEach((s,i)=>{const e=(s[0]-x)**2+(s[1]-y)**2;if(e<bd){bd=e;b=i}});return b};
+function arc(a,b){ // shorter way round the loop
+  let f=(b-a+N)%N;const pts=[];
+  if(f<=N/2){for(let k=0;k<=f;k++)pts.push(S[(a+k)%N])}else{f=N-f;for(let k=0;k<=f;k++)pts.push(S[(a-k+N)%N])}
+  return pts.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+','+p[1].toFixed(1)).join('')}
+// Which side of the loop a point is on, and whether its direction is the Inner (clockwise) or Outer loop
+const CW={W:'Northbound',N:'Eastbound',E:'Southbound',S:'Westbound'};
+const OPP={Northbound:'Southbound',Southbound:'Northbound',Eastbound:'Westbound',Westbound:'Eastbound'};
+function loopName(c){
+  if(!/bound$/.test(c.dir||''))return /both|all/i.test(c.dir||'')?'Both directions':'';
+  const [x,y]=xy(c.lat,c.lon),vx=x-cx,vy=y-cy;
+  const side=Math.abs(vx)>Math.abs(vy)?(vx<0?'W':'E'):(vy<0?'N':'S');
+  return c.dir+(c.dir===CW[side]?' (Inner Loop)':c.dir===OPP[CW[side]]?' (Outer Loop)':'')}
+const esc=s=>String(s??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const TZ='America/New_York';
+const fmt=t=>new Date(t*1000).toLocaleString('en-US',{timeZone:TZ,weekday:'short',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}).replace(':00','');
+const card=(c,soon)=>`<div class="item${c.full?' full':''}"><span class="tag">${c.full?'CLOSED':'LANES'}</span><span class="dir">${esc(loopName(c))}</span><p>${esc(c.desc)}</p><p class="when">${esc(soon?fmt(c.start)+(c.end?' to '+fmt(c.end):''):c.end?'Until '+fmt(c.end):'No end time posted')}</p></div>`;
+const word=document.getElementById('word'),sub=document.getElementById('sub');
+function render(data,closures){
+  const full=closures.filter(c=>c.full),st=full.length?'yes':closures.length?'kinda':'nah';
+  word.className=st;word.textContent={yes:'YES',kinda:'KINDA',nah:'NAH'}[st];
+  sub.textContent=st==='yes'?`Fully closed in ${full.length} spot${full.length>1?'s':''}${closures.length>full.length?`, lanes closed in ${closures.length-full.length} more`:''}`
+    :st==='kinda'?`Lanes closed in ${closures.length} spot${closures.length>1?'s':''}. Traffic still gets through.`:'All lanes open around the whole loop';
+  document.getElementById('upd').textContent=data.updated?'Updated '+fmt(data.updated)+' Atlanta time':'';
+  const hl=document.getElementById('hl');
+  hl.innerHTML=[...closures].sort((a,b)=>a.full-b.full).map(c=>{const a=near(c.lat,c.lon),b=c.lat2!=null?near(c.lat2,c.lon2):null;
+    const dd=b==null?arc((a-6+N)%N,(a+6)%N):arc(a,b);
+    return `<path class="hot" d="${dd}" fill="none" stroke="${c.full?'#ff5a4e':'#ffd23f'}" stroke-width="${c.full?24:18}" stroke-linecap="round"/>`}).join('');
+  document.getElementById('where').innerHTML=closures.length?[...closures].sort((a,b)=>b.full-a.full).map(c=>card(c)).join(''):'<p class="empty">Nowhere right now. Smooth sailing on the Perimeter.</p>';
+  const up=(data.upcoming||[]).filter(u=>u.start>Date.now()/1000);
+  document.getElementById('soon').innerHTML=up.length?up.map(u=>card(u,true)).join(''):'<p class="empty">No full shutdowns scheduled right now.</p>';
+}
+let DATA=null,pick='kinda';
+const bar=document.getElementById('sample');
+function show(){if(!DATA)return;
+  const isS=DATA.source==='sample';bar.hidden=!isS;
+  const cl=isS&&pick!=='kinda'?(DATA.samples||{})[pick]||[]:DATA.closures||[];
+  bar.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===pick));
+  render(DATA,cl)}
+bar.addEventListener('click',e=>{const b=e.target.closest('button');if(b){pick=b.dataset.s;show()}});
+async function load(){
+  try{const r=await fetch('status.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;DATA=await r.json();show()}
+  catch(e){if(!DATA){word.className='';word.textContent='HUH?';sub.textContent="Can't reach the traffic data right now. Check 511ga.org or dial 511."}}}
+load();setInterval(load,120000);
+}
+{
+// ===== Banner ads: edit this list to change or sell a spot =====
+// img = desktop image (1456x180), imgM = phone image (640x100). Leave blank to show the text banner.
+const ADS=[
+  {id:'beatsmith',name:'BeatSmith',line:"Built by a truck driver who makes beats. See what else he's making.",url:'https://beatsmith.com',bg:'#313043',fg:'#ffffff',hi:'#DC7B78',img:'',imgM:''},
+  {id:'estlb',name:'Earth Science and the Lost BeatSmith',line:'A sci-fi story where music tech opens doors between worlds. Step in.',url:'https://beatsmith.com/estlb',bg:'#57556F',fg:'#ffffff',hi:'#ADCFDE',img:'',imgM:''}, // link not final
+  {id:'earth-science',name:'Earth Science',line:'The elemental drum bus. Make your drums hit harder.',url:'https://beatsmith.com/earthscience',bg:'#7C5D48',fg:'#ffffff',hi:'#ADCFDE',img:'',imgM:''}, // link not final
+  {id:'forge',name:'The Forge',line:'Producer tools and experimental tech, forged in the browser.',url:'https://beatsmith.com/forge',bg:'#424C60',fg:'#ffffff',hi:'#DC7B78',img:'',imgM:''},
+  {id:'loop-lock',name:'Loop Lock',line:'Loop any video to the beat, frame perfect.',url:'https://beatsmith.com/looplock',bg:'#7EB3D2',fg:'#313043',hi:'#313043',img:'',imgM:''}
+];
+const ROTATE_SECONDS=45;
+// Your GoatCounter code (the part before .goatcounter.com). Blank = no tracking.
+const GOATCOUNTER='';
+
+if(GOATCOUNTER){const s=document.createElement('script');s.async=true;s.src='https://gc.zgo.at/count.js';
+  s.dataset.goatcounter=`https://${GOATCOUNTER}.goatcounter.com/count`;document.head.appendChild(s)}
+const track=(kind,ad)=>{const go=()=>window.goatcounter&&window.goatcounter.count&&window.goatcounter.count({path:`ad-${kind}-${ad.id}`,title:`${kind==='view'?'Ad view':'Ad click'}: ${ad.name}`,event:true});
+  window.goatcounter&&window.goatcounter.count?go():setTimeout(go,1500)};
+const el=document.getElementById('ad'),esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const arrow=c=>`<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 4l6 6-6 6" fill="none" stroke="${c}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+let i=Math.floor(Math.random()*ADS.length);
+function showAd(){const a=ADS[i];el.href=a.url;el.style.background=a.bg;el.style.color=a.fg;el.setAttribute('aria-label',`${a.name}: ${a.line}`);
+  el.innerHTML=a.img?`<picture>${a.imgM?`<source media="(max-width:600px)" srcset="${esc(a.imgM)}">`:''}<img src="${esc(a.img)}" alt="${esc(a.name+': '+a.line)}"></picture>`
+    :`<div class="wrap"><b style="color:${a.hi}">${esc(a.name)}</b><span>${esc(a.line)}</span>${arrow(a.hi)}</div>`;
+  if(!document.hidden)track('view',a)}
+el.addEventListener('click',()=>track('click',ADS[i]));
+showAd();
+setInterval(()=>{if(document.hidden)return;i=(i+1)%ADS.length;showAd()},ROTATE_SECONDS*1000);
+}
+</script>
+</body>
+</html>

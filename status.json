@@ -1,0 +1,58 @@
+{
+  "source": "sample",
+  "updated": 1797062700,
+  "closures": [
+    {
+      "full": false,
+      "dir": "Northbound",
+      "type": "roadwork",
+      "desc": "Road construction on I-285 northbound near Donald Lee Hollowell Pkwy. 2 right lanes are blocked.",
+      "lanes": "2 right lanes",
+      "lat": 33.785, "lon": -84.517,
+      "start": 1797057000, "end": 1797073200
+    },
+    {
+      "full": false,
+      "dir": "Westbound",
+      "type": "accidentsAndIncidents",
+      "desc": "Crash on I-285 westbound at GA 400. Left lane is blocked.",
+      "lanes": "left lane",
+      "lat": 33.921, "lon": -84.358,
+      "start": 1797062700, "end": null
+    }
+  ],
+  "upcoming": [
+    {
+      "full": true,
+      "dir": "Both Directions",
+      "type": "roadwork",
+      "desc": "Full closure of I-285 between S. Atlanta Road and SR 280/S. Cobb Drive for the Westside rebuild. All lanes blocked.",
+      "lanes": "all lanes",
+      "lat": 33.858, "lon": -84.481, "lat2": 33.842, "lon2": -84.502,
+      "start": 1800057600, "end": 1800266400
+    }
+  ],
+  "samples": {
+    "yes": [
+      {
+        "full": true,
+        "dir": "Both Directions",
+        "type": "roadwork",
+        "desc": "I-285 closed in both directions between S. Atlanta Road (Exit 16) and S. Cobb Drive (Exit 15). All lanes blocked. Detour via I-75, I-20 and the Downtown Connector.",
+        "lanes": "all lanes",
+        "lat": 33.858, "lon": -84.481, "lat2": 33.842, "lon2": -84.502,
+        "start": 1797057000, "end": 1797102000
+      },
+      {
+        "full": false,
+        "dir": "Southbound",
+        "type": "roadwork",
+        "desc": "Road construction on I-285 southbound near Memorial Dr. Right lane is blocked.",
+        "lanes": "right lane",
+        "lat": 33.768, "lon": -84.252,
+        "start": 1797057000, "end": 1797073200
+      }
+    ],
+    "nah": []
+  }
+}
