@@ -4,7 +4,7 @@
 import { writeFile } from 'node:fs/promises';
 
 const KEY = process.env.GA511_KEY;
-if (!KEY) { console.error('Missing GA511_KEY'); process.exit(1); }
+if (!KEY) { console.log('No GA511_KEY secret yet, keeping sample data.'); process.exit(0); }
 
 const res = await fetch(`https://511ga.org/api/v2/get/event?key=${encodeURIComponent(KEY)}&format=json`);
 if (!res.ok) { console.error('511GA returned', res.status); process.exit(1); }
